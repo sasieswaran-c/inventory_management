@@ -675,16 +675,35 @@
         applyUserFilters();
     }
 
-    $(function () {
-        // Initial count
+    /* =========================================================
+       SAFE INIT — jQuery may be loaded in layout/footer AFTER
+       this inline script runs. If $ is undefined at parse time,
+       the top-level $(function(){...}) throws and the filter
+       handlers never bind (classic "filters don't work" symptom
+       while Add/Edit/Delete still work, because those fire on
+       user interaction, by which time jQuery has loaded).
+       Wait for jQuery, then bind on DOM-ready.
+       ========================================================= */
+    function initUserFilters() {
+        // Initial count + row visibility
         applyUserFilters();
 
-        // Live events
-        $('#searchUser').on('keyup input', applyUserFilters);
-        $(document).on('change', '#filterSiteCode', applyUserFilters);
-        $(document).on('change', '#filterRole', applyUserFilters);
-        $('#btnResetUserFilters').on('click', resetUserFilters);
-    });
+        // Live events (off + on guards against any double-binding)
+        $('#searchUser').off('keyup input').on('keyup input', applyUserFilters);
+        $('#filterSiteCode').off('change').on('change', applyUserFilters);
+        $('#filterRole').off('change').on('change', applyUserFilters);
+        $('#btnResetUserFilters').off('click').on('click', resetUserFilters);
+    }
+
+    (function waitForJQuery() {
+        if (typeof window.jQuery === 'undefined') {
+            setTimeout(waitForJQuery, 30);
+            return;
+        }
+        // jQuery is available — run init on DOM-ready (fires
+        // immediately if the DOM is already ready).
+        jQuery(function () { initUserFilters(); });
+    })();
 </script>
 
 <style>

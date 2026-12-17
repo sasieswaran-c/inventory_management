@@ -37,7 +37,7 @@ echo "Now insert a test user:<br>";
 
 // Insert a test user (password: admin123)
 $hashed = password_hash('admin123', PASSWORD_DEFAULT);
-$created = date('Y-m-d H:i:s');
+$created = date('d-m-Y h:i:s');
 $conn->query("INSERT INTO users (user_name, user_password, user_Passcoard, site_code, site_code_roll, user_created, user_deleted) 
     VALUES ('admin', 'admin123', '$hashed', 'SC001', 'Superadmin', '$created', 'Not_Deleted')");
 

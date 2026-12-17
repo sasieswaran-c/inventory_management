@@ -119,7 +119,7 @@ class User_controller extends CI_Controller
             $user_name = $this->input->post('user_name');
             $user_password = $this->input->post('user_password');
             $site_code = $this->input->post('site_code');
-            $current_date = date('Y-m-d H:i:s');
+            $current_date = date('d-m-Y h:i:s');
 
             $site_code_info = $this->Site_code_modal->get_site_code_by_code($site_code);
 
@@ -135,7 +135,7 @@ class User_controller extends CI_Controller
                     'user_Passcoard' => password_hash($user_password, PASSWORD_DEFAULT),
                     'site_code' => $site_code,
                     'site_code_roll' => $site_code_info->site_code_roll,
-                    'user_created' => $current_date,
+                    'user_created' => "Inserted $current_date",
                     'user_deleted' => 'Not_Deleted'
                 );
 
@@ -183,6 +183,7 @@ class User_controller extends CI_Controller
             $user_name = $this->input->post('user_name');
             $user_password = $this->input->post('user_password');
             $site_code = $this->input->post('site_code');
+            $current_date = date('d-m-Y h:i:s');
 
             $existing_user = $this->User_modal->get_user_by_id($id);
 
@@ -202,7 +203,8 @@ class User_controller extends CI_Controller
                     $data = array(
                         'user_name' => $user_name,
                         'site_code' => $site_code,
-                        'site_code_roll' => $site_code_info->site_code_roll
+                        'site_code_roll' => $site_code_info->site_code_roll,
+                        'user_created' => "Updated $current_date",
                     );
 
                     if (!empty($user_password)) {

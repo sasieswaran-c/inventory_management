@@ -631,18 +631,31 @@
     /* =========================================================
        Document Ready — filters, superadmin check
        ========================================================= */
-    $(function () {
-        // Initial count
+    /* =========================================================
+       SAFE INIT — jQuery may be loaded in layout/footer AFTER
+       this inline script runs. If $ is undefined at parse time,
+       the top-level $(function(){...}) throws and NEITHER the
+       filter handlers NOR the superadmin-exists check run —
+       classic "filters don't work for Superadmin" symptom,
+       since this whole module is Superadmin-only. Add/Edit/
+       Delete still work because they fire on user interaction,
+       by which time jQuery has loaded.
+       Wait for jQuery, then bind on DOM-ready.
+       ========================================================= */
+    function initSiteCodeFilters() {
+        // Initial count + row visibility
         applySiteCodeFilters();
 
-        // Live events
-        $('#searchSiteCode').on('keyup input', applySiteCodeFilters);
-        $('#filterStatus').on('change', applySiteCodeFilters);
-        $('#filterRoll').on('change', applySiteCodeFilters);
-        $('#btnResetSiteCodeFilters').on('click', resetSiteCodeFilters);
+        // Live events (off + on guards against any double-binding)
+        $('#searchSiteCode').off('keyup input').on('keyup input', applySiteCodeFilters);
+        $('#filterStatus').off('change').on('change', applySiteCodeFilters);
+        $('#filterRoll').off('change').on('change', applySiteCodeFilters);
+        $('#btnResetSiteCodeFilters').off('click').on('click', resetSiteCodeFilters);
+    }
 
-        // Superadmin-already-exists check (hides the Superadmin option in
-        // both Add and Edit modals if one already exists).
+    function runSuperadminExistsCheck() {
+        // Superadmin-already-exists check (hides the Superadmin
+        // option in both Add and Edit modals if one already exists).
         $.ajax({
             url: BASE_URL + 'site_code/check_superadmin_exists',
             type: 'GET',
@@ -663,7 +676,20 @@
         }).fail(function (xhr) {
             console.warn('check_superadmin_exists failed:', xhr.status);
         });
-    });
+    }
+
+    (function waitForJQuery() {
+        if (typeof window.jQuery === 'undefined') {
+            setTimeout(waitForJQuery, 30);
+            return;
+        }
+        // jQuery is available — run init on DOM-ready (fires
+        // immediately if the DOM is already ready).
+        jQuery(function () {
+            initSiteCodeFilters();
+            runSuperadminExistsCheck();
+        });
+    })();
 </script>
 <style>
     /* ===== Site Code Management Custom Styles ===== */

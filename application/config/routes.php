@@ -26,13 +26,22 @@ $route['user/get_site_code_role/(:any)']     = 'user_controller/get_site_code_ro
 $route['user/login']                         = 'user_controller/login';
 $route['user/logout']                        = 'user_controller/logout';
 
-/* ---------------- Other modules ---------------- */
-$route['dashboard']          = 'dashboard/index';
-$route['customer']           = 'customer_controller/index';
-$route['customer/add']       = 'customer_controller/add';
+/* ---------------- Customer ---------------- */
+$route['customer']               = 'customer_controller/index';
+$route['customer/add']           = 'customer_controller/add';
 $route['customer/edit/(:num)']   = 'customer_controller/edit/$1';
 $route['customer/delete/(:num)'] = 'customer_controller/delete/$1';
 $route['customer/view/(:num)']   = 'customer_controller/view/$1';
 
+/* ---------------- GST ---------------- */
+$route['gst']               = 'gst_controller/index';
+$route['gst/add']           = 'gst_controller/add';
+$route['gst/edit/(:num)']   = 'gst_controller/edit/$1';
+$route['gst/delete/(:num)'] = 'gst_controller/delete/$1';
+$route['gst/view/(:num)']   = 'gst_controller/view/$1';
+
+/* ---------------- Other ---------------- */
+$route['dashboard']          = 'dashboard/index';
 $route['login']              = 'login/index';
 $route['logout']             = 'logout/logout';
+?>

@@ -69,7 +69,7 @@ class Site_code_controller extends CI_Controller
             $site_code_roll = $this->input->post('site_code_roll');
             $site_code_available = $this->input->post('site_code_available') ?: 'Available';
             // Now uses Asia/Kolkata (IST) time, set in the constructor.
-            $current_date = date('Y-m-d H:i:s');
+            $current_date = date('d-m-Y h:i:s');
 
             if ($this->Site_code_modal->get_site_code_by_code($site_code)) {
                 $response = array('status' => 'error', 'message' => 'This site code already exists.');
@@ -80,7 +80,7 @@ class Site_code_controller extends CI_Controller
                     'site_code' => $site_code,
                     'site_code_roll' => $site_code_roll,
                     'site_code_available' => $site_code_available,
-                    'sitecode_created' => $current_date,
+                    'sitecode_created' => "Inserted $current_date",
                     'site_code_deleted' => 'Not_Deleted'
                 );
                 $result = $this->Site_code_modal->add_site_code($data);
@@ -124,6 +124,7 @@ class Site_code_controller extends CI_Controller
             $site_code = $this->input->post('site_code');
             $site_code_roll = $this->input->post('site_code_roll');
             $site_code_available = $this->input->post('site_code_available') ?: 'Available';
+            $current_date = date('d-m-Y h:i:s');
 
             $existing = $this->Site_code_modal->get_site_code_by_code($site_code);
             if ($existing && (int) $existing->site_code_id !== (int) $id) {
@@ -134,7 +135,8 @@ class Site_code_controller extends CI_Controller
                 $data = array(
                     'site_code' => $site_code,
                     'site_code_roll' => $site_code_roll,
-                    'site_code_available' => $site_code_available
+                    'site_code_available' => $site_code_available,
+                    'sitecode_created' => "Updated $current_date",
                 );
                 $result = $this->Site_code_modal->update_site_code($id, $data);
                 $response = $result

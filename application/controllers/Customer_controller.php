@@ -86,7 +86,7 @@ class Customer_controller extends CI_Controller
             $address = $this->input->post('address');
             $pincode = $this->input->post('pincode');
             $availability_type = $this->input->post('availability_type');
-            $current_date = date('Y-m-d H:i:s');
+            $current_date = date('d-m-Y h:i:s');
             $site_code = $this->session->userdata('site_code');
             $role = $this->current_role();
 
@@ -127,7 +127,7 @@ class Customer_controller extends CI_Controller
                     'pincode' => $pincode,
                     'availability_type' => $availability_type,
                     'site_code' => $site_code,
-                    'customer_created' => $current_date,
+                    'customer_created' => "inserted $current_date",
                     'customer_deleted' => 'Not_Deleted'
                 );
                 $result = $this->Customer_modal->add_customer($data);
@@ -178,6 +178,7 @@ class Customer_controller extends CI_Controller
             $availability_type = $this->input->post('availability_type');
             $site_code = $this->session->userdata('site_code');
             $role = $this->current_role();
+            $current_date = date('d-m-Y h:i:s');
 
             // The existing record (used to scope Admin checks to the
             // record's own site, and to preserve site_code on update).
@@ -225,7 +226,7 @@ class Customer_controller extends CI_Controller
                             'availability_type' => $availability_type,
                             // Preserve existing site_code if present.
                             'site_code' => !empty($current->site_code) ? $current->site_code : $site_code,
-                            'customer_created' => date('Y-m-d H:i:s')
+                            'customer_created' => "Updated $current_date"
                         );
                         $result = $this->Customer_modal->update_customer($id, $data);
                         $response = $result
