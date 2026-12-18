@@ -31,7 +31,7 @@ date_default_timezone_set('Asia/Kolkata');
         /* ---------- Sidebar ---------- */
         .sidebar {
             min-height: 100vh;
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            background: linear-gradient(180deg, #3a5b90 0%, #0f172a 80%);
             color: white;
             padding-top: 24px;
             position: fixed;
@@ -369,25 +369,50 @@ date_default_timezone_set('Asia/Kolkata');
             <?php if ($current_user_role === 'Superadmin'): ?>
                 <a href="<?php echo base_url('site_code'); ?>"
                     class="nav-link <?php echo ($this->uri->segment(1) == 'site_code' || $this->uri->segment(1) == 'site_code_controller') ? 'active' : ''; ?>">
-                    <i class="bi bi-geo-alt"></i> Site Management
+                    <i class="bi bi-geo-alt"></i> Site
                 </a>
             <?php endif; ?>
-
-            <a href="<?php echo base_url('user'); ?>"
-                class="nav-link <?php echo ($this->uri->segment(1) == 'user' || $this->uri->segment(1) == 'user_controller') ? 'active' : ''; ?>">
-                <i class="bi bi-people"></i> User Management
-            </a>
 
             <?php if ($this->session->userdata('site_code_roll') === 'Superadmin'): ?>
                 <a href="<?php echo base_url('gst'); ?>"
                     class="nav-link <?php echo ($this->uri->segment(1) == 'gst') ? 'active' : ''; ?>">
-                    <i class="bi bi-percent"></i> GST Management
+                    <i class="bi bi-percent"></i> GST
                 </a>
             <?php endif; ?>
 
+            <?php if ($current_user_role === 'Superadmin'): ?>
+                <a href="<?php echo base_url('colour'); ?>"
+                    class="nav-link <?php echo ($this->uri->segment(1) == 'colour' || $this->uri->segment(1) == 'colour_controller') ? 'active' : ''; ?>">
+                    <i class="bi bi-palette"></i> Colour
+                </a>
+            <?php endif; ?>
+
+            <?php if ($current_user_role === 'Superadmin'): ?>
+                <a href="<?php echo base_url('unit'); ?>"
+                    class="nav-link <?php echo ($this->uri->segment(1) == 'unit' || $this->uri->segment(1) == 'unit_controller') ? 'active' : ''; ?>">
+                    <i class="bi bi-rulers"></i> Unit
+                </a>
+            <?php endif; ?>
+
+            <a href="<?php echo base_url('category'); ?>"
+                class="nav-link <?php echo ($this->uri->segment(1) == 'category' || $this->uri->segment(1) == 'category_controller') ? 'active' : ''; ?>">
+                <i class="bi bi-tags"></i> Category
+            </a>
+            
+
+            <a href="<?php echo base_url('subcategory'); ?>"
+                class="nav-link <?php echo ($this->uri->segment(1) == 'subcategory' || $this->uri->segment(1) == 'subcategory_controller') ? 'active' : ''; ?>">
+                <i class="bi bi-diagram-3"></i> Sub Category
+            </a>
+
             <a href="<?php echo base_url('customer'); ?>"
                 class="nav-link <?php echo ($this->uri->segment(1) == 'customer' || $this->uri->segment(1) == 'customer_controller') ? 'active' : ''; ?>">
-                <i class="bi bi-person-plus"></i> Customer Management
+                <i class="bi bi-person-plus"></i> Customer
+            </a>
+
+            <a href="<?php echo base_url('user'); ?>"
+                class="nav-link <?php echo ($this->uri->segment(1) == 'user' || $this->uri->segment(1) == 'user_controller') ? 'active' : ''; ?>">
+                <i class="bi bi-people"></i> User
             </a>
         </nav>
 

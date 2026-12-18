@@ -1,11 +1,11 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 $route['default_controller'] = 'login';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
-/* ---------------- Site Code ---------------- */
+/* ---------------- Site Code (Superadmin only)---------------- */
 $route['site_code']                          = 'site_code_controller/index';
 $route['site_code/add']                      = 'site_code_controller/add';
 $route['site_code/edit/(:num)']              = 'site_code_controller/edit/$1';
@@ -33,15 +33,42 @@ $route['customer/edit/(:num)']   = 'customer_controller/edit/$1';
 $route['customer/delete/(:num)'] = 'customer_controller/delete/$1';
 $route['customer/view/(:num)']   = 'customer_controller/view/$1';
 
-/* ---------------- GST ---------------- */
+/* ---------------- GST (Superadmin only)---------------- */
 $route['gst']               = 'gst_controller/index';
 $route['gst/add']           = 'gst_controller/add';
 $route['gst/edit/(:num)']   = 'gst_controller/edit/$1';
 $route['gst/delete/(:num)'] = 'gst_controller/delete/$1';
 $route['gst/view/(:num)']   = 'gst_controller/view/$1';
 
+/* ---------------- Category (Superadmin only) ---------------- */
+$route['category']               = 'category_controller/index';
+$route['category/add']           = 'category_controller/add';
+$route['category/edit/(:num)']   = 'category_controller/edit/$1';
+$route['category/delete/(:num)'] = 'category_controller/delete/$1';
+$route['category/view/(:num)']   = 'category_controller/view/$1';
+
+/* ---------------- Subcategory (Superadmin only) ---------------- */
+$route['subcategory']               = 'subcategory_controller/index';
+$route['subcategory/add']           = 'subcategory_controller/add';
+$route['subcategory/edit/(:num)']   = 'subcategory_controller/edit/$1';
+$route['subcategory/delete/(:num)'] = 'subcategory_controller/delete/$1';
+$route['subcategory/view/(:num)']   = 'subcategory_controller/view/$1';
+
+/* ---------------- Colour (Superadmin only) ---------------- */
+$route['colour']               = 'colour_controller/index';
+$route['colour/add']           = 'colour_controller/add';
+$route['colour/edit/(:num)']   = 'colour_controller/edit/$1';
+$route['colour/delete/(:num)'] = 'colour_controller/delete/$1';
+$route['colour/view/(:num)']   = 'colour_controller/view/$1';
+
+/* ---------------- Unit (Superadmin only) ---------------- */
+$route['unit']               = 'unit_controller/index';
+$route['unit/add']           = 'unit_controller/add';
+$route['unit/edit/(:num)']   = 'unit_controller/edit/$1';
+$route['unit/delete/(:num)'] = 'unit_controller/delete/$1';
+$route['unit/view/(:num)']   = 'unit_controller/view/$1';
+
 /* ---------------- Other ---------------- */
 $route['dashboard']          = 'dashboard/index';
 $route['login']              = 'login/index';
 $route['logout']             = 'logout/logout';
-?>

@@ -71,4 +71,16 @@ class Site_code_modal extends CI_Model
         $this->db->where('site_code_deleted', 'Not_Deleted');
         return $this->db->count_all_results('site_code_details');
     }
+
+    /**
+     * Returns all site codes EXCEPT the Superadmin's own site code
+     * (i.e. rows whose site_code_roll = 'Superadmin').
+     * Used by Category / Subcategory site-code dropdowns.
+     */
+    public function get_assignable_site_codes()
+    {
+        $this->db->where('site_code_roll !=', 'Superadmin');
+        $this->db->order_by('site_code', 'ASC');
+        return $this->db->get('site_code_details')->result();
+    }
 }

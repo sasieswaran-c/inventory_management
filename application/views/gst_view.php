@@ -5,8 +5,8 @@
             <h2 class="fw-bold text-dark mb-1"><i class="bi bi-percent me-2 text-primary"></i>GST Management</h2>
             <p class="text-muted mb-0">Manage GST numbers with availability status.</p>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addGstModal">
-            <i class="bi bi-plus-lg me-2"></i>Add New GST
+        <button type="button" class="btn btn-sm" data-bs-toggle="modal" style="background: linear-gradient(180deg, #08275a 0%); color: white;" data-bs-target="#addGstModal">
+            <i class="bi bi-plus-lg me-2"></i>Add GST
         </button>
     </div>
 </div>
@@ -132,7 +132,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-lg">
             <div class="modal-header bg-gradient-to-r from-primary to-indigo text-white border-0 pb-3">
-                <h5 class="modal-title fw-bold"><i class="bi bi-plus-circle me-2"></i>Add New GST</h5>
+                <h5 class="modal-title fw-bold"><i class="bi bi-plus-circle me-2"></i>Add GST</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>

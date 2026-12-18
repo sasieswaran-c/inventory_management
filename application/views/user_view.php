@@ -6,8 +6,8 @@
             <p class="text-muted mb-0">Manage system users, assign site codes and roles.</p>
         </div>
         <?php if (isset($user_role) && $user_role === 'Superadmin'): ?>
-            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">
-                <i class="bi bi-plus-lg me-2"></i>Add New User
+            <button type="button" class="btn btn-sm" data-bs-toggle="modal" style="background: linear-gradient(180deg, #08275a 0%); color: white;" data-bs-target="#addUserModal">
+                <i class="bi bi-plus-lg me-2"></i>Add User
             </button>
         <?php endif; ?>
     </div>
@@ -171,7 +171,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-lg">
             <div class="modal-header bg-gradient-to-r from-primary to-indigo text-white border-0 pb-3">
-                <h5 class="modal-title fw-bold"><i class="bi bi-person-plus me-2"></i>Add New User</h5>
+                <h5 class="modal-title fw-bold"><i class="bi bi-person-plus me-2"></i>Add User</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>
@@ -853,13 +853,11 @@
     }
 
     .from-primary {
-        --gradient-start: #0d6efd;
-        --gradient-end: #6610f2;
+        background: linear-gradient(180deg, #3a5b90 0%, #0f172a 80%);
     }
 
     .from-warning {
-        --gradient-start: #ffc107;
-        --gradient-end: #fd7e14;
+       background: linear-gradient(180deg, #3a5b90 0%, #0f172a 80%);
     }
 
     .from-success {
