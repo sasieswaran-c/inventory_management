@@ -398,7 +398,7 @@ date_default_timezone_set('Asia/Kolkata');
                 class="nav-link <?php echo ($this->uri->segment(1) == 'category' || $this->uri->segment(1) == 'category_controller') ? 'active' : ''; ?>">
                 <i class="bi bi-tags"></i> Category
             </a>
-            
+
 
             <a href="<?php echo base_url('subcategory'); ?>"
                 class="nav-link <?php echo ($this->uri->segment(1) == 'subcategory' || $this->uri->segment(1) == 'subcategory_controller') ? 'active' : ''; ?>">
@@ -408,6 +408,16 @@ date_default_timezone_set('Asia/Kolkata');
             <a href="<?php echo base_url('customer'); ?>"
                 class="nav-link <?php echo ($this->uri->segment(1) == 'customer' || $this->uri->segment(1) == 'customer_controller') ? 'active' : ''; ?>">
                 <i class="bi bi-person-plus"></i> Customer
+            </a>
+
+            <a href="<?php echo base_url('product'); ?>"
+                class="nav-link <?php echo ($this->uri->segment(1) == 'product' || $this->uri->segment(1) == 'product_controller') ? 'active' : ''; ?>">
+                <i class="bi bi-box-seam"></i> Product Stock
+            </a>
+
+            <a href="<?php echo base_url('order'); ?>"
+                class="nav-link <?php echo ($this->uri->segment(1) == 'order' || $this->uri->segment(1) == 'order_controller') ? 'active' : ''; ?>">
+                <i class="bi bi-receipt"></i> Order Management
             </a>
 
             <a href="<?php echo base_url('user'); ?>"

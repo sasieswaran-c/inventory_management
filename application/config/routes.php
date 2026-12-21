@@ -68,6 +68,20 @@ $route['unit/edit/(:num)']   = 'unit_controller/edit/$1';
 $route['unit/delete/(:num)'] = 'unit_controller/delete/$1';
 $route['unit/view/(:num)']   = 'unit_controller/view/$1';
 
+/* ---------------- Product Stock (Superadmin + Admin) ---------------- */
+$route['product']               = 'product_controller/index';
+$route['product/add']           = 'product_controller/add';
+$route['product/edit/(:num)']   = 'product_controller/edit/$1';
+$route['product/delete/(:num)'] = 'product_controller/delete/$1';
+$route['product/view/(:num)']   = 'product_controller/view/$1';
+
+/* ---------------- Order (Superadmin + Admin) ---------------- */
+$route['order']               = 'order_controller/index';
+$route['order/add']           = 'order_controller/add';
+$route['order/edit/(:num)']   = 'order_controller/edit/$1';
+$route['order/delete/(:num)'] = 'order_controller/delete/$1';
+$route['order/view/(:num)']   = 'order_controller/view/$1';
+
 /* ---------------- Other ---------------- */
 $route['dashboard']          = 'dashboard/index';
 $route['login']              = 'login/index';
